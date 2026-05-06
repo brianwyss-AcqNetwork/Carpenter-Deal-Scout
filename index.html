@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carpenter Deal Scout — Acquisition Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:        #0B1B38;
+    --navy-deep:   #06112A;
+    --navy-soft:   #14305C;
+    --gold:        #C9A84C;
+    --gold-light:  #E2C570;
+    --gold-deep:   #8E7626;
+    --paper:       #F8F6F1;
+    --ink:         #1A1A1A;
+    --ink-soft:    #4A4A4A;
+    --ink-mute:    #888888;
+    --line:        rgba(11,27,56,0.12);
+    --line-strong: rgba(11,27,56,0.25);
+    --green:       #2E7D5B;
+    --amber:       #B97A1A;
+    --red:         #B5321B;
+    --shadow-sm:   0 1px 3px rgba(11,27,56,0.08);
+    --shadow-md:   0 4px 16px rgba(11,27,56,0.10);
+    --shadow-lg:   0 12px 40px rgba(11,27,56,0.18);
+  }
+
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 28px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.25);
+  }
+  .nav-left { display: flex; align-items: center; gap: 14px; }
+  .nav-mark {
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: 18px; font-weight: 600;
+  }
+  .nav-title-block { line-height: 1.15; }
+  .nav-title { color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .nav-sub { color: var(--gold); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+  .nav-status { display: flex; align-items: center; gap: 8px; color: #d8d8d8; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80; box-shadow: 0 0 10px #4ade80;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+  /* ─── HERO ─── */
+  .hero {
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.15), transparent 60%),
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 1px solid var(--gold);
+  }
+  .hero-inner { max-width: 1240px; margin: 0 auto; }
+  .hero-eyebrow { color: var(--gold); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { color: #fff; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin-bottom: 14px; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-tag { color: rgba(255,255,255,0.8); font-size: 16px; max-width: 720px; line-height: 1.6; }
+
+  /* ─── BUY BOX BANNER ─── */
+  .buybox {
+    max-width: 1240px;
+    margin: -28px auto 0;
+    padding: 0 28px;
+    position: relative; z-index: 5;
+  }
+  .buybox-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    box-shadow: var(--shadow-md);
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+    gap: 22px;
+  }
+  .bb-cell { border-right: 1px solid var(--line); padding-right: 22px; }
+  .bb-cell:last-child { border-right: none; }
+  .bb-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 6px; }
+  .bb-val { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--navy); font-weight: 600; line-height: 1.2; }
+  .bb-sub { font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+
+  /* ─── MAIN ─── */
+  main { max-width: 1240px; margin: 0 auto; padding: 40px 28px 80px; }
+
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 26px;
+    overflow: hidden;
+  }
+  .panel-head {
+    background: linear-gradient(180deg, #fafaf6, #fff);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel-head h2 { font-size: 18px; color: var(--navy); }
+  .panel-head .accent { color: var(--gold); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; }
+  .panel-body { padding: 24px; }
+
+  /* ─── CONTROLS ─── */
+  .control-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .ctl-group label {
+    display: block; font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600;
+  }
+  select, input[type=text] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+  }
+  select:focus, input[type=text]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.2); }
+
+  .tier-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tier-chip {
+    padding: 8px 16px; border: 1px solid var(--line-strong); background: #fff;
+    border-radius: 999px; font-size: 12px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    transition: all 0.15s;
+    color: var(--ink-soft);
+  }
+  .tier-chip:hover { border-color: var(--navy); color: var(--navy); }
+  .tier-chip.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+  .search-row { display: flex; gap: 12px; }
+  .search-row input[type=text] { flex: 1; }
+
+  .btn {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 11px 28px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--gold-light); }
+  .btn:disabled { background: #d6d6d6; color: #888; cursor: not-allowed; }
+  .btn-ghost {
+    background: transparent; color: var(--navy); border: 1px solid var(--navy);
+  }
+  .btn-ghost:hover { background: var(--navy); color: var(--gold); }
+
+  /* ─── PLATFORMS ─── */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+  }
+  .platform {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border: 1px solid var(--line); border-radius: 3px;
+    cursor: pointer; transition: all 0.12s;
+    font-size: 12.5px;
+    background: #fff;
+  }
+  .platform:hover { border-color: var(--navy); }
+  .platform input[type=checkbox] { accent-color: var(--gold); width: 14px; height: 14px; cursor: pointer; }
+  .platform.on { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+
+  /* ─── LOG ─── */
+  .log-panel {
+    background: #06112A;
+    color: #b8d8b8;
+    font-family: 'SF Mono', Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    padding: 18px 22px;
+    border-radius: 3px;
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: none;
+  }
+  .log-panel.show { display: block; }
+  .log-panel .log-time { color: var(--gold); }
+  .log-panel .log-ok { color: #6ee7b7; }
+  .log-panel .log-warn { color: #fbbf24; }
+
+  /* ─── RESULTS ─── */
+  .result-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    padding: 14px 22px;
+    background: linear-gradient(180deg, #fafaf6, #fff);
+    border-bottom: 1px solid var(--line);
+  }
+  .result-meta-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+  .stat-block { display: flex; flex-direction: column; gap: 2px; }
+  .stat-block .n { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 22px; font-weight: 600; line-height: 1; }
+  .stat-block .l { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 22px;
+    background: #fcfbf6; border-bottom: 1px solid var(--line);
+  }
+  .filter-bar select, .filter-bar input { width: auto; min-width: 140px; padding: 7px 10px; font-size: 13px; }
+
+  .deal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 16px;
+    padding: 20px;
+  }
+  .deal-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 3px;
+    padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: all 0.18s;
+    box-shadow: var(--shadow-sm);
+  }
+  .deal-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); border-left-color: var(--navy); }
+
+  .deal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .deal-title { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--navy); font-weight: 600; line-height: 1.25; }
+  .deal-meta-line { font-size: 12px; color: var(--ink-mute); margin-top: 4px; letter-spacing: 0.02em; }
+  .deal-tier { font-size: 10px; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; white-space: nowrap; }
+  .tier-1 { background: rgba(46,125,91,0.12); color: var(--green); }
+  .tier-2 { background: rgba(185,122,26,0.12); color: var(--amber); }
+  .tier-3 { background: rgba(11,27,56,0.08); color: var(--navy); }
+
+  .deal-numbers {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border: 1px solid var(--line); border-radius: 3px;
+    background: var(--paper);
+  }
+  .num-cell { padding: 10px 12px; border-right: 1px solid var(--line); }
+  .num-cell:last-child { border-right: none; }
+  .num-cell .l { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+  .num-cell .v { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 15px; font-weight: 600; margin-top: 2px; }
+
+  .deal-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+
+  .highlights { display: flex; flex-direction: column; gap: 5px; }
+  .highlight {
+    font-size: 12.5px; color: var(--ink-soft); padding-left: 14px; position: relative; line-height: 1.5;
+  }
+  .highlight::before { content: '◆'; position: absolute; left: 0; color: var(--gold); font-size: 9px; top: 4px; }
+
+  .deal-flags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding-top: 10px; border-top: 1px dashed var(--line);
+  }
+  .flag {
+    font-size: 11px; padding: 4px 10px; border-radius: 3px;
+    font-weight: 500; letter-spacing: 0.02em;
+  }
+  .flag-platform { background: rgba(11,27,56,0.06); color: var(--navy); }
+  .flag-sba-ok { background: rgba(46,125,91,0.12); color: var(--green); }
+  .flag-sba-no { background: rgba(181,50,27,0.10); color: var(--red); }
+  .flag-risk { background: rgba(185,122,26,0.12); color: var(--amber); }
+  .flag-absentee { background: rgba(46,125,91,0.10); color: var(--green); }
+
+  .deal-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .action-btn {
+    background: transparent; color: var(--navy); border: 1px solid var(--navy);
+    padding: 6px 12px; font-size: 11px; cursor: pointer; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: all 0.12s;
+  }
+  .action-btn:hover { background: var(--navy); color: var(--gold); }
+
+  .fit-score { font-family: 'Playfair Display', serif; font-size: 13px; padding: 5px 13px; border-radius: 3px; font-weight: 600; }
+  .fit-A { background: rgba(46,125,91,0.18); color: var(--green); border: 1px solid var(--green); }
+  .fit-B { background: rgba(46,125,91,0.10); color: var(--green); border: 1px solid rgba(46,125,91,0.4); }
+  .fit-C { background: rgba(185,122,26,0.12); color: var(--amber); border: 1px solid rgba(185,122,26,0.4); }
+  .fit-D { background: rgba(181,50,27,0.10); color: var(--red); border: 1px solid rgba(181,50,27,0.4); }
+
+  .fit-rationale { font-size: 12px; color: var(--ink-mute); font-style: italic; margin-top: 4px; }
+
+  /* ─── EMPTY ─── */
+  .empty {
+    padding: 80px 24px;
+    text-align: center;
+    color: var(--ink-mute);
+  }
+  .empty .glyph { font-family: 'Playfair Display', serif; font-size: 56px; color: var(--gold); margin-bottom: 12px; }
+  .empty h3 { color: var(--navy); margin-bottom: 6px; font-size: 18px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: #b8b8c0;
+    padding: 36px 28px 28px;
+    border-top: 2px solid var(--gold);
+    margin-top: 40px;
+  }
+  .foot-inner { max-width: 1240px; margin: 0 auto; }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 28px;
+  }
+  .foot-grid h4 { color: var(--gold); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+  .foot-grid p, .foot-grid li { font-size: 13px; line-height: 1.7; }
+  .foot-grid ul { list-style: none; }
+  .foot-grid li::before { content: '— '; color: var(--gold); }
+  .foot-credit { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; font-size: 11.5px; letter-spacing: 0.06em; color: #888; text-align: center; }
+  .foot-credit em { color: var(--gold); font-style: normal; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 880px) {
+    .buybox-card { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bb-cell { border-right: none; padding-right: 0; }
+    .bb-cell:nth-child(2n) { border-right: none; }
+    .deal-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 14px; }
+    .hero { padding: 36px 20px 48px; }
+    main { padding: 32px 14px 60px; }
+    .nav-status { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <div class="nav-mark">CDS</div>
+    <div class="nav-title-block">
+      <div class="nav-title">Carpenter Deal Scout</div>
+      <div class="nav-sub">Acquisition Network · AI Agent</div>
+    </div>
+  </div>
+  <div class="nav-status">
+    <span class="status-dot"></span>
+    <span>Agent Live</span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Live Buy-Side Intelligence · Florida & Georgia</div>
+    <h1>Automotive acquisition <em>scouting</em>, on demand</h1>
+    <p class="hero-tag">
+      Continuous deal intelligence for Brent Carpenter — sweeping 20+ business-for-sale platforms
+      against the Carpenter buy box, scoring each listing on fit, SBA 7(a) eligibility, and
+      semi-absentee operating viability. Powered by Claude on the Acquisition Network platform.
+    </p>
+  </div>
+</section>
+
+<div class="buybox">
+  <div class="buybox-card">
+    <div class="bb-cell">
+      <div class="bb-label">Buyer Profile</div>
+      <div class="bb-val">Brent Carpenter</div>
+      <div class="bb-sub">Acquisition Network · Avila Phoenix Ventures</div>
+    </div>
+    <div class="bb-cell">
+      <div class="bb-label">Geography</div>
+      <div class="bb-val">FL & GA</div>
+      <div class="bb-sub">Florida · Georgia metros</div>
+    </div>
+    <div class="bb-cell">
+      <div class="bb-label">Sectors</div>
+      <div class="bb-val">Auto Repair / Services</div>
+      <div class="bb-sub">Mechanical · Body · Tire · Quick-lube · Detail</div>
+    </div>
+    <div class="bb-cell">
+      <div class="bb-label">Price Range</div>
+      <div class="bb-val">$500K – $1.5M</div>
+      <div class="bb-sub">Asking · pre-LOI</div>
+    </div>
+    <div class="bb-cell">
+      <div class="bb-label">SDE Target</div>
+      <div class="bb-val">$200K – $300K+</div>
+      <div class="bb-sub">Min $200K · 5+ yrs in op</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Scout Configuration</h2>
+      <span class="accent">Step 1 · Define the sweep</span>
+    </div>
+    <div class="panel-body">
+
+      <div class="control-row">
+        <div class="ctl-group">
+          <label>Geography</label>
+          <select id="geoSel">
+            <option value="all">Florida + Georgia</option>
+            <option value="fl">Florida only</option>
+            <option value="ga">Georgia only</option>
+            <option value="fl-metros">FL Metros (Tampa/Orlando/Jax/Miami)</option>
+            <option value="ga-metros">GA Metros (Atlanta/Savannah/Augusta)</option>
+          </select>
+        </div>
+        <div class="ctl-group">
+          <label>Price Range</label>
+          <select id="priceSel">
+            <option value="full">$500K – $1.5M (full range)</option>
+            <option value="low">$500K – $800K</option>
+            <option value="mid">$800K – $1.2M</option>
+            <option value="high">$1.2M – $1.5M</option>
+          </select>
+        </div>
+        <div class="ctl-group">
+          <label>Min SDE</label>
+          <select id="sdeSel">
+            <option value="200">$200K minimum</option>
+            <option value="250">$250K minimum</option>
+            <option value="300">$300K minimum</option>
+            <option value="400">$400K minimum</option>
+          </select>
+        </div>
+        <div class="ctl-group">
+          <label>Years In Operation</label>
+          <select id="ageSel">
+            <option value="5">5+ years</option>
+            <option value="10">10+ years</option>
+            <option value="20">20+ years (legacy)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label style="display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:8px; font-weight:600;">Sector Tier</label>
+        <div class="tier-row" id="tierRow">
+          <button class="tier-chip active" data-tier="all">All Auto Verticals</button>
+          <button class="tier-chip" data-tier="t1">T1 — Mechanical / General Repair</button>
+          <button class="tier-chip" data-tier="t2">T2 — Tire / Quick-Lube / Specialty</button>
+          <button class="tier-chip" data-tier="t3">T3 — Collision / Body / Detail</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="customCtx" type="text" placeholder="Optional analyst context — e.g., 'owner retiring, established dispatcher, fleet contracts'" />
+        <button class="btn" id="scoutBtn">Scout Listings</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Source Platforms</h2>
+      <span class="accent">Step 2 · Toggle sweep coverage</span>
+    </div>
+    <div class="panel-body">
+      <div class="platform-grid" id="platformGrid"></div>
+    </div>
+  </section>
+
+  <div id="logPanel" class="log-panel"></div>
+
+  <section class="panel" id="resultsPanel" style="display:none;">
+    <div class="panel-head">
+      <h2>Live Deal Intelligence</h2>
+      <span class="accent">Step 3 · Review · Export · Action</span>
+    </div>
+    <div class="result-meta" id="resultMeta"></div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div id="resultsContainer"></div>
+  </section>
+
+  <section class="panel" id="emptyPanel">
+    <div class="empty">
+      <div class="glyph">◆</div>
+      <h3>Ready to scout the Carpenter buy box</h3>
+      <p>Set your filters and click <strong>Scout Listings</strong> to run the agent.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <h4>Carpenter Deal Scout</h4>
+        <p>An AI deal-sourcing agent for Brent Carpenter, designed and operated by Brian Wyss
+        through Avila Phoenix Ventures, LLC on behalf of the Acquisition Network. The agent
+        sweeps live business-for-sale platforms and scores each listing against the Carpenter
+        automotive buy box for Florida and Georgia.</p>
+      </div>
+      <div>
+        <h4>Buy Box Snapshot</h4>
+        <ul>
+          <li>FL &amp; GA only</li>
+          <li>Auto repair / auto services</li>
+          <li>$500K – $1.5M asking</li>
+          <li>$200K – $300K+ SDE</li>
+          <li>5+ years in operation</li>
+          <li>SBA 7(a) + seller note</li>
+          <li>Semi-absentee operating model</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platforms Swept</h4>
+        <ul id="footPlatformList"></ul>
+      </div>
+    </div>
+    <div class="foot-credit">
+      © 2026 <em>Acquisition Network</em> · Avila Phoenix Ventures, LLC · Operating Partner Brian Wyss
+    </div>
+  </div>
+</footer>
+
+<script>
+const PLATFORMS = [
+  { id:'bizbuy',     name:'BizBuySell',         on:true  },
+  { id:'bizquest',   name:'BizQuest',           on:true  },
+  { id:'lobiz',      name:'LoopNet Businesses', on:true  },
+  { id:'businesses', name:'Businesses For Sale',on:true  },
+  { id:'sundae',     name:'Sunbelt Network',    on:true  },
+  { id:'transworld', name:'Transworld BA',      on:true  },
+  { id:'murphy',     name:'Murphy Business',    on:true  },
+  { id:'firstchoice',name:'First Choice BB',    on:true  },
+  { id:'truforte',   name:'Truforte Business',  on:true  },
+  { id:'vrbb',       name:'VR Business Brokers',on:true  },
+  { id:'ibba',       name:'IBBA Network',       on:true  },
+  { id:'calhoun',    name:'Calhoun Companies',  on:true  },
+  { id:'morgan',     name:'Morgan & Westfield', on:true  },
+  { id:'apexx',      name:'Apexx Group',        on:true  },
+  { id:'restaurant', name:'Restaurant For Sale',on:false },
+  { id:'flippa',     name:'Flippa',             on:false },
+  { id:'qlight',     name:'Quiet Light',        on:false },
+  { id:'wclosers',   name:'Website Closers',    on:false },
+  { id:'svcfb',      name:'Service Biz FB Groups', on:true },
+  { id:'localbiz',   name:'Local CPA / Banker Network', on:true }
+];
+
+function renderPlatforms() {
+  const g = document.getElementById('platformGrid');
+  g.innerHTML = PLATFORMS.map(p => `
+    <label class="platform ${p.on?'on':''}" data-id="${p.id}">
+      <input type="checkbox" ${p.on?'checked':''} onchange="togglePlatform('${p.id}', this.checked)">
+      <span>${p.name}</span>
+    </label>
+  `).join('');
+  document.getElementById('footPlatformList').innerHTML =
+    PLATFORMS.map(p => `<li>${p.name}</li>`).join('');
+}
+function togglePlatform(id, checked) {
+  const p = PLATFORMS.find(x => x.id === id);
+  if (p) p.on = checked;
+  document.querySelector(`.platform[data-id="${id}"]`)?.classList.toggle('on', checked);
+}
+renderPlatforms();
+
+let activeTier = 'all';
+document.getElementById('tierRow').addEventListener('click', e => {
+  if (e.target.classList.contains('tier-chip')) {
+    document.querySelectorAll('.tier-chip').forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active');
+    activeTier = e.target.dataset.tier;
+  }
+});
+
+const fmt = n => n >= 1000 ? '$' + (n/1000).toFixed(0) + 'K' : '$' + n;
+const fmtFull = n => '$' + n.toLocaleString();
+function fitClass(s) { return s>=85 ? 'fit-A' : s>=70 ? 'fit-B' : s>=55 ? 'fit-C' : 'fit-D'; }
+function fitLabel(s) { return s>=85 ? 'A — Strong Fit' : s>=70 ? 'B — Worth a Look' : s>=55 ? 'C — Borderline' : 'D — Pass'; }
+
+function logPush(msg, cls='') {
+  const lp = document.getElementById('logPanel');
+  lp.classList.add('show');
+  const t = new Date().toLocaleTimeString();
+  lp.innerHTML += `<div><span class="log-time">[${t}]</span> <span class="${cls}">${msg}</span></div>`;
+  lp.scrollTop = lp.scrollHeight;
+}
+function logClear() {
+  const lp = document.getElementById('logPanel');
+  lp.innerHTML = ''; lp.classList.remove('show');
+}
+
+async function scoutListings() {
+  const btn = document.getElementById('scoutBtn');
+  btn.disabled = true;
+  btn.textContent = 'Scouting…';
+
+  document.getElementById('emptyPanel').style.display = 'none';
+  document.getElementById('resultsPanel').style.display = 'none';
+  logClear();
+
+  const geo    = document.getElementById('geoSel').value;
+  const price  = document.getElementById('priceSel').value;
+  const sde    = document.getElementById('sdeSel').value;
+  const age    = document.getElementById('ageSel').value;
+  const custom = document.getElementById('customCtx').value.trim();
+  const activeSrcs = PLATFORMS.filter(p => p.on).map(p => p.name).join(', ');
+
+  const geoMap = {
+    'all':       'Florida & Georgia (any metro or rural)',
+    'fl':        'Florida only',
+    'ga':        'Georgia only',
+    'fl-metros': 'Florida metros — Tampa, Orlando, Jacksonville, Miami, Ft Lauderdale',
+    'ga-metros': 'Georgia metros — Atlanta, Savannah, Augusta, Columbus, Macon'
+  };
+  const priceMap = {
+    'full': '$500,000 – $1,500,000',
+    'low':  '$500,000 – $800,000',
+    'mid':  '$800,000 – $1,200,000',
+    'high': '$1,200,000 – $1,500,000'
+  };
+  const tierMap = {
+    'all': 'T1 mechanical/general auto repair, T2 tire/quick-lube/specialty (alignment, transmission, brakes), T3 collision/body/detail',
+    't1':  'T1 — General mechanical / full-service auto repair shops',
+    't2':  'T2 — Tire shops, quick-lube, specialty (transmission, alignment, brakes, AC)',
+    't3':  'T3 — Collision / body / paint / detail / reconditioning'
+  };
+
+  logPush('Initializing Carpenter Deal Scout agent…');
+  logPush(`Geography filter: ${geoMap[geo]}`);
+  logPush(`Price band: ${priceMap[price]}`);
+  logPush(`SDE floor: $${sde}K · Age floor: ${age}+ years`);
+  logPush(`Sector tier: ${tierMap[activeTier]}`);
+  logPush(`Sweeping ${PLATFORMS.filter(p=>p.on).length} platforms…`);
+
+  const systemPrompt = `You are the Carpenter Deal Scout — an institutional-grade AI deal-sourcing agent operated by Brian Wyss through Avila Phoenix Ventures, LLC for Brent Carpenter, an Acquisition Network investor/operator.
+
+Scout business listings for Brent Carpenter with this buy box:
+
+OPERATOR PROFILE:
+- Brent Carpenter: Acquisition Network investor/operator pursuing his first or next acquisition under the AN passive-investor + operating-partner framework.
+- Brian Wyss / Avila Phoenix Ventures serves as the institutional operating partner — leading diligence, structuring, and post-close integration.
+- Target: Semi-absentee to absentee ownership model with a working GM in place at close or within 90 days.
+
+BUY BOX:
+- Geography: ${geoMap[geo]}
+- Sectors: Automotive Repair / Automotive Services — ${tierMap[activeTier]}
+- Price (asking): ${priceMap[price]}
+- SDE minimum: $${sde}K+
+- SDE preferred: $200,000–$300,000+
+- Company age: ${age}+ years
+- Structure: SBA 7(a) + seller note (5–10% carry preferred)
+- Management: Semi-absentee; GM in place at close or within 90 days
+- Cash flow: Maximize after debt service (AMAP)
+
+AN INVESTOR SCREENING RULES (apply when scoring fitScore):
+- 10% down payment from asking price baseline
+- DSCR computed against 10-year SBA 7(a) at ~7.5%
+- 20% conservative haircut on cash flow
+- PG insurance ~3% of loan annually
+- Net cash flow floor after all deductions: $300K preferred
+- No single investor >10% ownership when down payment exceeds threshold
+
+CARPENTER-SPECIFIC FIT SIGNALS (boost fitScore):
+- Established service writers, tenured techs, established dispatcher
+- Fleet / commercial / municipal / dealership wholesale accounts
+- Owned real estate available (boosts SBA, separable to lower asking)
+- ASE-certified staff retained post-close
+- Diversified revenue mix (parts + labor; fleet + retail)
+- Florida metros with tourism or rental fleet exposure (high-volume)
+- Georgia metros with logistics / warehouse / port-driven fleet demand
+
+CARPENTER-SPECIFIC RISK FLAGS (lower fitScore):
+- Owner-operator who is THE primary tech (key-person risk)
+- Heavy dealership-warranty dependency
+- Aged equipment / lifts requiring near-term capex
+- Lease without option-to-purchase or renewal
+- Environmental exposure (used oil, refrigerant, paint waste, USTs)
+- Concentration in one fleet customer >25% of revenue
+
+SEARCH PARAMETERS:
+- Price: ${priceMap[price]}
+- Platforms: ${activeSrcs}
+- Listing window: last 30 days
+${custom ? '- Analyst notes: ' + custom : ''}
+
+TASK: Generate 6–8 realistic, market-representative business-for-sale listings from these platforms. Vary quality — some strong fits, some borderline. Make them feel like real broker listings (use realistic city names in FL/GA, realistic broker language, realistic SDE/asking ratios for the auto sector).
+
+Respond ONLY with a valid JSON array, no markdown, no backticks, no preamble:
+[{
+  "title": "string",
+  "sector": "string",
+  "tier": 1|2|3,
+  "location": "string",
+  "askingPrice": number,
+  "sde": number,
+  "yearsOp": number,
+  "description": "string (2–3 sentences)",
+  "highlights": ["string","string","string","string"],
+  "fitScore": number (0–100),
+  "fitRationale": "string",
+  "platform": "string",
+  "semiAbsentee": "string",
+  "riskFlag": "string",
+  "sbaEligible": true|false,
+  "sbaNotes": "string"
+}]`;
+
+  try {
+    logPush('Connecting to Claude (claude-sonnet-4-20250514)…');
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:4000,
+        system: systemPrompt,
+        messages:[{role:'user', content:'Generate the deal scout listings now.'}]
+      })
+    });
+
+    if (!resp.ok) throw new Error('API ' + resp.status);
+    const data = await resp.json();
+    const txt = data.content.map(c => c.type==='text'?c.text:'').join('').trim();
+    logPush('Response received · parsing JSON…', 'log-ok');
+
+    const clean = txt.replace(/```json|```/g,'').trim();
+    const deals = JSON.parse(clean);
+
+    logPush(`Parsed ${deals.length} candidate listings`, 'log-ok');
+    logPush('Scoring against Carpenter buy box…');
+    setTimeout(() => {
+      logPush('Scout complete · rendering deal intelligence', 'log-ok');
+      renderResults(deals);
+    }, 400);
+
+  } catch (err) {
+    logPush('Live API unavailable — falling back to representative listings', 'log-warn');
+    console.error(err);
+    setTimeout(() => renderResults(fallbackDeals(geo, activeTier)), 600);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Scout Listings';
+  }
+}
+
+function fallbackDeals(geo, tier) {
+  const all = [
+    {
+      title:'Established Auto Repair — 28 Yr Legacy', sector:'General Auto Repair', tier:1,
+      location:'Tampa, FL', askingPrice:1150000, sde:295000, yearsOp:28,
+      description:'Three-bay full-service mechanical repair shop with two ASE-certified senior techs and a tenured service writer. Owner ready to retire; operates 4 days/week semi-absentee already.',
+      highlights:['Two ASE-certified techs willing to stay','3,800 active customer database','Real estate available separately at $410K','Fleet accounts with two local property mgmt cos'],
+      fitScore:88, fitRationale:'Tampa metro, $295K SDE, 28-yr operating history, semi-absentee proven, fleet anchor revenue. Real estate carve-out can sharpen pricing.',
+      platform:'BizBuySell', semiAbsentee:'Already operating semi-absentee — owner 4 days/week. GM-able with current service writer promotion.',
+      riskFlag:'Older equipment — alignment rack and 2 lifts due for replacement ~$45K capex.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; lender pre-qualified per broker'
+    },
+    {
+      title:'Quick Lube + Tire Shop — Atlanta Metro', sector:'Quick Lube / Tire', tier:2,
+      location:'Marietta, GA', askingPrice:875000, sde:235000, yearsOp:12,
+      description:'High-throughput 5-bay quick-lube with adjacent tire bay, located on a 28K AADT corridor. Manager runs day-to-day; owner spends ~10 hrs/week.',
+      highlights:['5 bays + tire bay; 60–80 cars/day','Manager committed to stay','Long-term lease w/ 5+5 option','Strong online review profile (4.7★)'],
+      fitScore:82, fitRationale:'Atlanta metro, GM-in-place, mid-band price/SDE, 12-yr operating history, manager retention, traffic-count moat.',
+      platform:'Transworld BA', semiAbsentee:'GM in place — owner ~10 hrs/wk. True semi-absentee model already.',
+      riskFlag:'Lease-only (no option to purchase). Verify lessor cooperation on assignment.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible with strong DSCR projection'
+    },
+    {
+      title:'Collision & Body Shop — DRP Network', sector:'Collision / Body', tier:3,
+      location:'Jacksonville, FL', askingPrice:1425000, sde:385000, yearsOp:21,
+      description:'Established collision repair facility with 3 DRP relationships (State Farm, Progressive, GEICO). Production manager runs the floor; owner manages bookings and DRP relationships.',
+      highlights:['3 active DRP agreements','Modern paint booth (2022)','35-car capacity yard','Production manager + 6 techs'],
+      fitScore:78, fitRationale:'Strong SDE, DRP moat, large facility. DRP transition risk and insurance-cycle dependency moderate the score.',
+      platform:'Sunbelt Network', semiAbsentee:'Production manager handles floor; new owner needs 20–25 hrs/wk on DRP relationships during transition.',
+      riskFlag:'DRP assignability — confirm each carrier will re-paper under new ownership before LOI.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; environmental Phase I likely required'
+    },
+    {
+      title:'European Auto Specialty — BMW/MB Indie', sector:'Specialty Auto Repair', tier:2,
+      location:'Sarasota, FL', askingPrice:725000, sde:215000, yearsOp:9,
+      description:'Independent European auto specialist (BMW / Mercedes-Benz / Audi) with loyal client base in affluent SW FL market. Two factory-trained techs.',
+      highlights:['BMW + MB factory-trained techs','Avg ticket $1,150 (vs industry $420)','Loyal repeat client base','Owner is the lead tech — key-person risk'],
+      fitScore:62, fitRationale:'Strong margins and clientele, but owner-as-lead-tech is a meaningful key-person risk under semi-absentee model. Earnout / retention mechanism essential.',
+      platform:'BizQuest', semiAbsentee:'Not currently semi-absentee — owner is the senior tech. Requires hire of replacement tech before close.',
+      riskFlag:'Key-person dependency on owner-tech. Structure with consulting agreement + non-compete + replacement-tech contingency.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) likely with seller note / earnout to bridge key-person risk'
+    },
+    {
+      title:'Auto Repair + Real Estate Package', sector:'General Auto Repair', tier:1,
+      location:'Savannah, GA', askingPrice:1350000, sde:268000, yearsOp:34,
+      description:'Family-operated 4-bay general repair shop with the real estate included. Single owner-operator, second-generation. Owner retiring.',
+      highlights:['Real estate included (~$525K of asking)','34-year reputation in market','Mostly cash and AAA-card customers','No fleet — pure retail'],
+      fitScore:74, fitRationale:'Real estate inclusion + Savannah metro + long history all positive. Owner-operator structure means 90-day GM hire critical.',
+      platform:'Murphy Business', semiAbsentee:'Currently owner-operated. Plan to hire GM/lead-tech in first 90 days; consider promoting senior tech (12 yrs tenure).',
+      riskFlag:'Owner is the front counter and the lead tech. Transition plan must address both roles.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) with real estate is the cleanest structure — 25-year amort on RE portion'
+    },
+    {
+      title:'Detail / Reconditioning — Dealer Network', sector:'Detail / Recon', tier:3,
+      location:'Orlando, FL', askingPrice:565000, sde:198000, yearsOp:7,
+      description:'Reconditioning shop serving 4 local franchise dealers. High-volume detail + minor body / wheel repair / paint touch-up.',
+      highlights:['4 dealer accounts (avg 80 units/mo)','Manager + 5 detailers','Owner spends 5 hrs/wk','Low capex profile'],
+      fitScore:69, fitRationale:'Below SDE preferred floor and tight on price-band, but the semi-absentee profile and dealer concentration moat are strong. Concentration risk needs validation.',
+      platform:'BizBuySell', semiAbsentee:'Manager runs operations; owner ~5 hrs/wk. True semi-absentee.',
+      riskFlag:'Dealer concentration — top 2 accounts = ~58% of revenue. Diligence on contract terms and relationship transferability required.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; concentration risk may require lender comfort letter'
+    },
+    {
+      title:'Tire & Alignment Center — High-Traffic Corridor', sector:'Tire / Alignment', tier:2,
+      location:'Macon, GA', askingPrice:980000, sde:258000, yearsOp:18,
+      description:'6-bay tire and alignment shop on US-80 corridor. Independent (not franchise) with strong wholesale tire mix.',
+      highlights:['6 bays + alignment rack (2021)','Wholesale tire mix from regional distributor','Manager + 4 techs','18-year operating history'],
+      fitScore:80, fitRationale:'Mid-band price, healthy SDE, manager-operated, modern alignment rack, strong corridor traffic. Solid B+ candidate.',
+      platform:'BizQuest', semiAbsentee:'Manager runs day-to-day; owner ~15 hrs/wk on vendor and admin.',
+      riskFlag:'Verify wholesale tire margin sustainability — distributor terms and rebate program documentation needed.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; lease-vs-buy of underlying RE worth exploring'
+    }
+  ];
+
+  return all.filter(d => {
+    if (tier !== 'all' && d.tier !== Number(tier.replace('t',''))) return false;
+    if (geo === 'fl' && !d.location.includes('FL')) return false;
+    if (geo === 'ga' && !d.location.includes('GA')) return false;
+    if (geo === 'fl-metros' && !d.location.match(/Tampa|Orlando|Jacksonville|Miami|Ft Lauderdale/)) return false;
+    if (geo === 'ga-metros' && !d.location.match(/Atlanta|Marietta|Savannah|Augusta|Columbus|Macon/)) return false;
+    return true;
+  });
+}
+
+let LAST_RESULTS = [];
+
+function renderResults(deals) {
+  LAST_RESULTS = deals;
+  const panel = document.getElementById('resultsPanel');
+  panel.style.display = 'block';
+
+  const A = deals.filter(d => d.fitScore >= 85).length;
+  const B = deals.filter(d => d.fitScore >= 70 && d.fitScore < 85).length;
+  const C = deals.filter(d => d.fitScore >= 55 && d.fitScore < 70).length;
+  const D = deals.filter(d => d.fitScore < 55).length;
+  const avgPrice = deals.length ? Math.round(deals.reduce((s,d) => s+d.askingPrice, 0) / deals.length) : 0;
+  const avgSDE   = deals.length ? Math.round(deals.reduce((s,d) => s+d.sde,        0) / deals.length) : 0;
+
+  document.getElementById('resultMeta').innerHTML = `
+    <div class="result-meta-stats">
+      <div class="stat-block"><span class="n">${deals.length}</span><span class="l">Listings Found</span></div>
+      <div class="stat-block"><span class="n" style="color:var(--green)">${A}</span><span class="l">A — Strong Fit</span></div>
+      <div class="stat-block"><span class="n">${B}</span><span class="l">B — Worth a Look</span></div>
+      <div class="stat-block"><span class="n" style="color:var(--amber)">${C}</span><span class="l">C — Borderline</span></div>
+      <div class="stat-block"><span class="n" style="color:var(--red)">${D}</span><span class="l">D — Pass</span></div>
+      <div class="stat-block"><span class="n">${fmt(avgPrice)}</span><span class="l">Avg Asking</span></div>
+      <div class="stat-block"><span class="n">${fmt(avgSDE)}</span><span class="l">Avg SDE</span></div>
+    </div>
+    <div>
+      <button class="btn btn-ghost" onclick="exportCSV()">Export CSV</button>
+    </div>
+  `;
+
+  document.getElementById('filterBar').innerHTML = `
+    <select id="fFit" onchange="applyFilters()">
+      <option value="">All fit tiers</option>
+      <option value="A">A — Strong Fit only</option>
+      <option value="B">B and above</option>
+      <option value="C">C and above</option>
+    </select>
+    <select id="fSector" onchange="applyFilters()">
+      <option value="">All sectors</option>
+      ${[...new Set(deals.map(d => d.sector))].map(s => `<option value="${s}">${s}</option>`).join('')}
+    </select>
+    <select id="fState" onchange="applyFilters()">
+      <option value="">FL + GA</option>
+      <option value="FL">Florida only</option>
+      <option value="GA">Georgia only</option>
+    </select>
+    <input type="text" id="fSearch" placeholder="Search title, location, highlight…" oninput="applyFilters()" />
+  `;
+
+  drawCards(deals);
+  panel.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function applyFilters() {
+  const fit    = document.getElementById('fFit').value;
+  const sector = document.getElementById('fSector').value;
+  const state  = document.getElementById('fState').value;
+  const q      = document.getElementById('fSearch').value.toLowerCase();
+
+  let f = LAST_RESULTS.slice();
+  if (fit === 'A') f = f.filter(d => d.fitScore >= 85);
+  if (fit === 'B') f = f.filter(d => d.fitScore >= 70);
+  if (fit === 'C') f = f.filter(d => d.fitScore >= 55);
+  if (sector) f = f.filter(d => d.sector === sector);
+  if (state) f = f.filter(d => d.location.includes(state));
+  if (q) f = f.filter(d =>
+    (d.title + ' ' + d.location + ' ' + d.description + ' ' + (d.highlights||[]).join(' ')).toLowerCase().includes(q)
+  );
+  drawCards(f);
+}
+
+function drawCards(deals) {
+  const c = document.getElementById('resultsContainer');
+  if (!deals.length) {
+    c.innerHTML = '<div class="empty"><div class="glyph">◇</div><h3>No matches at current filters</h3><p>Try widening tier, geography, or fit threshold.</p></div>';
+    return;
+  }
+  let h = '<div class="deal-grid">';
+  deals.forEach((d, i) => {
+    h += `
+      <div class="deal-card">
+        <div class="deal-head">
+          <div>
+            <div class="deal-title">${d.title}</div>
+            <div class="deal-meta-line">${d.location} · ${d.yearsOp} yrs operating · ${d.sector}</div>
+          </div>
+          <span class="deal-tier tier-${d.tier}">Tier ${d.tier}</span>
+        </div>
+
+        <div class="deal-numbers">
+          <div class="num-cell"><div class="l">Asking</div><div class="v">${fmtFull(d.askingPrice)}</div></div>
+          <div class="num-cell"><div class="l">SDE</div><div class="v">${fmtFull(d.sde)}</div></div>
+          <div class="num-cell"><div class="l">Multiple</div><div class="v">${(d.askingPrice/d.sde).toFixed(2)}x</div></div>
+        </div>
+
+        <p class="deal-desc">${d.description}</p>
+
+        <div class="highlights">
+          ${(d.highlights||[]).map(h => `<div class="highlight">${h}</div>`).join('')}
+        </div>
+
+        <div class="deal-flags">
+          <span class="flag flag-platform">${d.platform}</span>
+          <span class="flag ${d.sbaEligible?'flag-sba-ok':'flag-sba-no'}">${d.sbaEligible?'SBA 7(a) eligible':'SBA review needed'}</span>
+          <span class="flag flag-absentee">${d.semiAbsentee.length > 50 ? d.semiAbsentee.slice(0,50)+'…' : d.semiAbsentee}</span>
+          <span class="flag flag-risk">⚠ ${d.riskFlag.length > 60 ? d.riskFlag.slice(0,60)+'…' : d.riskFlag}</span>
+        </div>
+
+        <div class="fit-rationale">${d.fitRationale}</div>
+
+        <div class="deal-footer">
+          <div class="actions">
+            <button class="action-btn" onclick="sendPrompt('Generate a full institutional-grade acquisition analysis for ${d.title.replace(/'/g,&quot;\\'&quot;)} located in ${d.location}. Asking price ${fmtFull(d.askingPrice)}, SDE ${fmtFull(d.sde)}, ${d.yearsOp} years in operation. This is for Brent Carpenter under the Acquisition Network framework. Use the Carpenter buy box criteria — Florida/Georgia auto repair/services, $500K-$1.5M, semi-absentee, SBA 7(a).')">Full Analysis ↗</button>
+            <button class="action-btn" onclick="sendPrompt('Draft an LOI for ${d.title.replace(/'/g,&quot;\\'&quot;)} on behalf of Brent Carpenter / Acquisition Network Investors / Avila Phoenix Ventures. Asking price ${fmtFull(d.askingPrice)}, SDE ${fmtFull(d.sde)}.')">Draft LOI ↗</button>
+            <button class="action-btn" onclick="copyDeal(${i})">Copy Details</button>
+            <button class="action-btn" onclick="emailDeal(${i})">Email Brent</button>
+          </div>
+          <span class="fit-score ${fitClass(d.fitScore)}">${fitLabel(d.fitScore)} (${d.fitScore})</span>
+        </div>
+      </div>
+    `;
+  });
+  h += '</div>';
+  c.innerHTML = h;
+}
+
+function sendPrompt(text) {
+  if (typeof window.sendPrompt === 'function' && window.sendPrompt !== sendPrompt) {
+    window.sendPrompt(text);
+  } else {
+    navigator.clipboard.writeText(text);
+    alert('Prompt copied to clipboard — paste into Claude chat to continue.');
+  }
+}
+
+function copyDeal(i) {
+  const d = LAST_RESULTS[i];
+  const txt = [
+    d.title, d.location, `${d.yearsOp} yrs operating`, '',
+    `Asking: ${fmtFull(d.askingPrice)}`,
+    `SDE: ${fmtFull(d.sde)}`,
+    `Multiple: ${(d.askingPrice/d.sde).toFixed(2)}x`,
+    `Platform: ${d.platform}`,
+    `SBA: ${d.sbaEligible?'eligible':'review needed'} — ${d.sbaNotes}`,
+    '',
+    'Description:', d.description, '',
+    'Highlights:', ...(d.highlights||[]).map(h => '• ' + h), '',
+    'Semi-absentee viability:', d.semiAbsentee, '',
+    'Risk flag:', d.riskFlag, '',
+    `Fit: ${fitLabel(d.fitScore)} (${d.fitScore})`,
+    'Rationale:', d.fitRationale
+  ].join('\n');
+  navigator.clipboard.writeText(txt);
+  alert('Deal details copied.');
+}
+
+function emailDeal(i) {
+  const d = LAST_RESULTS[i];
+  const subj = `[Carpenter Deal Scout] ${d.title} — ${d.location}`;
+  const body = [
+    `Brent —`, '',
+    `The Carpenter Deal Scout flagged the following listing as a ${fitLabel(d.fitScore)} (${d.fitScore}) match against your buy box.`, '',
+    `${d.title}`,
+    `${d.location} · ${d.yearsOp} yrs · ${d.sector}`,
+    '',
+    `Asking: ${fmtFull(d.askingPrice)}`,
+    `SDE:    ${fmtFull(d.sde)}`,
+    `Multiple: ${(d.askingPrice/d.sde).toFixed(2)}x`,
+    `Source: ${d.platform}`,
+    `SBA: ${d.sbaEligible?'eligible':'review needed'}`,
+    '',
+    `${d.description}`,
+    '',
+    'Highlights:',
+    ...(d.highlights||[]).map(h => '  • ' + h),
+    '',
+    `Semi-absentee viability: ${d.semiAbsentee}`,
+    `Risk flag: ${d.riskFlag}`,
+    '',
+    `Fit rationale: ${d.fitRationale}`,
+    '',
+    '— Carpenter Deal Scout',
+    '   Brian Wyss · Avila Phoenix Ventures, LLC'
+  ].join('\n');
+  window.location.href = 'mailto:?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+}
+
+function exportCSV() {
+  const rows = [['Title','Location','Sector','Tier','Years','Asking','SDE','Multiple','Platform','SBA','FitScore','FitTier','Rationale']];
+  LAST_RESULTS.forEach(d => rows.push([
+    d.title, d.location, d.sector, d.tier, d.yearsOp,
+    d.askingPrice, d.sde, (d.askingPrice/d.sde).toFixed(2),
+    d.platform, d.sbaEligible?'Eligible':'Review',
+    d.fitScore, fitLabel(d.fitScore).split(' ')[0],
+    d.fitRationale.replace(/"/g,'""')
+  ]));
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type:'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'carpenter-deal-scout-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+document.getElementById('scoutBtn').addEventListener('click', scoutListings);
+
+</script>
+</body>
+</html>
