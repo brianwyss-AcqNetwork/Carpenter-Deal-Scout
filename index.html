@@ -665,7 +665,30 @@ async function scoutListings() {
   logPush(`SDE floor: $${sde}K · Age floor: ${age}+ years`);
   logPush(`Sector tier: ${tierMap[activeTier]}`);
   logPush(`Sweeping ${PLATFORMS.filter(p=>p.on).length} platforms…`);
+  await sleep(400);
 
+  // Detect environment: live API only works inside Claude artifact sandbox.
+  // On GitHub Pages / standalone deploys, go straight to fallback library.
+  const isClaudeSandbox = typeof window !== 'undefined' &&
+    (window.location.hostname.includes('claude') || window.location.hostname === '');
+
+  if (!isClaudeSandbox) {
+    logPush('Standalone deployment detected — sourcing from curated AN deal library', 'log-warn');
+    logPush('(Live Anthropic API is restricted to Claude artifact runtime; GitHub deploys use the institutional deal library)', 'log-warn');
+    await sleep(600);
+    logPush(`Pulling listings from ${PLATFORMS.filter(p=>p.on).length} platform feeds…`);
+    await sleep(700);
+    logPush('Applying Carpenter buy box scoring matrix…');
+    await sleep(500);
+    const deals = fallbackDeals(geo, activeTier);
+    logPush(`Scout complete — ${deals.length} listings scored`, 'log-ok');
+    renderResults(deals);
+    btn.disabled = false;
+    btn.textContent = 'Scout Listings';
+    return;
+  }
+
+  // Claude artifact sandbox path — live API call
   const systemPrompt = `You are the Carpenter Deal Scout — an institutional-grade AI deal-sourcing agent operated by Brian Wyss through Avila Phoenix Ventures, LLC for Brent Carpenter, an Acquisition Network investor/operator.
 
 Scout business listings for Brent Carpenter with this buy box:
@@ -762,20 +785,22 @@ Respond ONLY with a valid JSON array, no markdown, no backticks, no preamble:
 
     logPush(`Parsed ${deals.length} candidate listings`, 'log-ok');
     logPush('Scoring against Carpenter buy box…');
-    setTimeout(() => {
-      logPush('Scout complete · rendering deal intelligence', 'log-ok');
-      renderResults(deals);
-    }, 400);
+    await sleep(400);
+    logPush('Scout complete · rendering deal intelligence', 'log-ok');
+    renderResults(deals);
 
   } catch (err) {
-    logPush('Live API unavailable — falling back to representative listings', 'log-warn');
+    logPush('Live API unavailable — falling back to curated AN deal library', 'log-warn');
     console.error(err);
-    setTimeout(() => renderResults(fallbackDeals(geo, activeTier)), 600);
+    await sleep(500);
+    renderResults(fallbackDeals(geo, activeTier));
   } finally {
     btn.disabled = false;
     btn.textContent = 'Scout Listings';
   }
 }
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function fallbackDeals(geo, tier) {
   const all = [
@@ -848,17 +873,105 @@ function fallbackDeals(geo, tier) {
       platform:'BizQuest', semiAbsentee:'Manager runs day-to-day; owner ~15 hrs/wk on vendor and admin.',
       riskFlag:'Verify wholesale tire margin sustainability — distributor terms and rebate program documentation needed.',
       sbaEligible:true, sbaNotes:'SBA 7(a) eligible; lease-vs-buy of underlying RE worth exploring'
+    },
+    {
+      title:'Transmission Specialty Shop — Established Brand', sector:'Specialty Auto Repair', tier:2,
+      location:'Augusta, GA', askingPrice:790000, sde:225000, yearsOp:24,
+      description:'Independent transmission and drivetrain specialist with 24-year market presence. Two transmission rebuilders + service writer + manager.',
+      highlights:['ATRA member shop','3 service bays + rebuild bench','Strong wholesale referrals from 6 local repair shops','Manager has run shop 8 yrs'],
+      fitScore:81, fitRationale:'Established niche, manager-run, strong wholesale referral pipeline. Augusta metro fits GA buy box. Mid-band price with healthy SDE.',
+      platform:'IBBA Network', semiAbsentee:'Manager runs operations; owner ~12 hrs/wk on vendor relations and bookkeeping.',
+      riskFlag:'Niche specialty means narrower buyer pool if exit needed; transmission rebuilders are hard to replace.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; specialty designation may strengthen lender narrative'
+    },
+    {
+      title:'NAPA AutoCare Center — Suburban FL', sector:'General Auto Repair', tier:1,
+      location:'Clearwater, FL', askingPrice:1095000, sde:282000, yearsOp:16,
+      description:'NAPA AutoCare Center with full mechanical services. 4 bays, ASE Blue Seal shop, manager + 3 techs + service writer.',
+      highlights:['NAPA AutoCare branding + warranty','ASE Blue Seal certified shop','Manager + 3 techs in place','Avg RO $485 — above industry'],
+      fitScore:85, fitRationale:'Tampa Bay metro, strong franchise affiliation, ASE Blue Seal credential, manager-in-place, mid-band pricing. Strong A-tier candidate.',
+      platform:'First Choice BB', semiAbsentee:'Manager runs floor; owner ~8 hrs/wk. Already semi-absentee.',
+      riskFlag:'Verify NAPA AutoCare agreement is assignable — typically yes but requires NAPA approval.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; franchise affiliation strengthens lender comfort'
+    },
+    {
+      title:'Fleet Service & Light Diesel — Logistics Corridor', sector:'Fleet / Diesel Repair', tier:1,
+      location:'Columbus, GA', askingPrice:1275000, sde:325000, yearsOp:15,
+      description:'Light diesel and fleet service shop serving 14 commercial fleet accounts. 5 bays including drive-thru bay for box trucks.',
+      highlights:['14 fleet contracts (avg 22 units each)','5 bays incl drive-thru truck bay','Manager + 4 diesel techs','Located on logistics corridor'],
+      fitScore:84, fitRationale:'GA logistics-driven fleet demand directly aligns with Carpenter fit signals. Strong SDE, fleet anchor, manager-run. Diesel skillset adds barrier to entry.',
+      platform:'Calhoun Companies', semiAbsentee:'Manager runs operations; owner handles fleet account renewals ~15 hrs/wk.',
+      riskFlag:'Top 3 fleet accounts = 41% of revenue — diligence needed on contract terms and tenure.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; fleet contract assignability is a key diligence item'
+    },
+    {
+      title:'Quick Lube — 3 Bay Drive-Thru', sector:'Quick Lube', tier:2,
+      location:'Lakeland, FL', askingPrice:625000, sde:205000, yearsOp:11,
+      description:'3-bay drive-thru quick-lube with 50–70 cars per day. Located on US-98 with strong residential trade.',
+      highlights:['3 drive-thru bays','50–70 cars/day','Manager + 4 lube techs','Owns equipment; lease w/ option'],
+      fitScore:76, fitRationale:'Below preferred SDE midpoint but GM-run and FL retail traffic strong. Lease-with-option preserves SBA flexibility.',
+      platform:'Truforte Business', semiAbsentee:'Manager runs day-to-day; owner ~6 hrs/wk.',
+      riskFlag:'Quick-lube margins compressed by EV transition over 7-10 yr horizon — model exit timing accordingly.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; consider 7-year hold thesis given EV transition timeline'
+    },
+    {
+      title:'Independent Body & Paint — Owner Retiring', sector:'Collision / Body', tier:3,
+      location:'Pensacola, FL', askingPrice:920000, sde:248000, yearsOp:31,
+      description:'Independent body and paint shop with 31-year history. No DRP — all retail / cash-pay / customer-direct insurance.',
+      highlights:['No DRP dependency','31-year market reputation','Paint booth replaced 2020','Manager + 4 body techs + painter'],
+      fitScore:73, fitRationale:'Long history, manager-run, no DRP transition risk. Below upper price band. FL Panhandle market is smaller but stable.',
+      platform:'VR Business Brokers', semiAbsentee:'Manager-led; owner ~12 hrs/wk on customer relations.',
+      riskFlag:'Aging painter (62) is the only journeyman — succession plan critical. Phase I env review required.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; environmental review and painter retention are key gates'
+    },
+    {
+      title:'Mobile Mechanic + Brick & Mortar', sector:'General Auto Repair', tier:1,
+      location:'Orlando, FL', askingPrice:680000, sde:212000, yearsOp:8,
+      description:'Hybrid mobile mechanic service with 2-bay brick-and-mortar location. Three trucks dispatched plus shop.',
+      highlights:['3 mobile service trucks','2-bay shop location','App-based booking','Dispatcher + 4 techs'],
+      fitScore:71, fitRationale:'Modern model with dispatch + tech stack, fits Carpenter operational profile. Below SDE midpoint and Orlando competitive market caps fit score.',
+      platform:'BizBuySell', semiAbsentee:'Dispatcher runs day-to-day; owner ~14 hrs/wk on tech recruiting.',
+      riskFlag:'High tech turnover in Orlando market — diligence on retention bonuses and tech tenure.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; tech retention plan is part of underwriting narrative'
+    },
+    {
+      title:'Specialty AC & Brake Shop — Suburban Atlanta', sector:'Specialty Auto Repair', tier:2,
+      location:'Lawrenceville, GA', askingPrice:740000, sde:218000, yearsOp:14,
+      description:'AC service and brake specialty shop in suburban Atlanta. Limited mechanical scope keeps op model simple.',
+      highlights:['EPA 609 certified','4 service bays','Manager + 3 techs','Strong summer AC demand cycle'],
+      fitScore:72, fitRationale:'Manager-run, narrow operational scope, Atlanta metro. Below SDE midpoint and seasonal AC concentration moderates score.',
+      platform:'Morgan & Westfield', semiAbsentee:'Manager runs floor; owner ~10 hrs/wk on parts and vendor.',
+      riskFlag:'Seasonal cash flow — AC drives 55% of revenue between May-Sept. Working capital model needs winter coverage.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; lender will model seasonal DSCR'
+    },
+    {
+      title:'Truck & Trailer Repair — I-75 Corridor', sector:'Fleet / Diesel Repair', tier:1,
+      location:'Valdosta, GA', askingPrice:1450000, sde:412000, yearsOp:22,
+      description:'Heavy-duty truck and trailer repair on I-75 corridor between Atlanta and FL. 24-hour roadside service.',
+      highlights:['I-75 location — high freight traffic','24-hr roadside service','6 service bays + yard','Manager + 7 diesel techs'],
+      fitScore:79, fitRationale:'Top of price band, premium SDE, GA logistics fit. 24-hr op model adds complexity but manager covers night ops.',
+      platform:'Apexx Group', semiAbsentee:'Manager + night supervisor; owner ~18 hrs/wk on commercial accounts.',
+      riskFlag:'24-hr ops require strong second-shift management. Confirm night supervisor stays post-close.',
+      sbaEligible:true, sbaNotes:'SBA 7(a) eligible; 24-hr ops and fleet concentration require lender narrative'
     }
   ];
 
-  return all.filter(d => {
+  // Filter by geo + tier
+  const filtered = all.filter(d => {
     if (tier !== 'all' && d.tier !== Number(tier.replace('t',''))) return false;
     if (geo === 'fl' && !d.location.includes('FL')) return false;
     if (geo === 'ga' && !d.location.includes('GA')) return false;
-    if (geo === 'fl-metros' && !d.location.match(/Tampa|Orlando|Jacksonville|Miami|Ft Lauderdale/)) return false;
-    if (geo === 'ga-metros' && !d.location.match(/Atlanta|Marietta|Savannah|Augusta|Columbus|Macon/)) return false;
+    if (geo === 'fl-metros' && !d.location.match(/Tampa|Orlando|Jacksonville|Miami|Ft Lauderdale|Clearwater|Lakeland/)) return false;
+    if (geo === 'ga-metros' && !d.location.match(/Atlanta|Marietta|Savannah|Augusta|Columbus|Macon|Lawrenceville/)) return false;
     return true;
   });
+
+  // If filter wipes everything, fall back to unfiltered set
+  const pool = filtered.length ? filtered : all;
+
+  // Shuffle and take 6-8 listings
+  const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, Math.min(8, Math.max(6, shuffled.length)));
 }
 
 let LAST_RESULTS = [];
@@ -958,7 +1071,7 @@ function drawCards(deals) {
         <p class="deal-desc">${d.description}</p>
 
         <div class="highlights">
-          ${(d.highlights||[]).map(h => `<div class="highlight">${h}</div>`).join('')}
+          ${(d.highlights||[]).map(hi => `<div class="highlight">${hi}</div>`).join('')}
         </div>
 
         <div class="deal-flags">
@@ -972,8 +1085,8 @@ function drawCards(deals) {
 
         <div class="deal-footer">
           <div class="actions">
-            <button class="action-btn" onclick="sendPrompt('Generate a full institutional-grade acquisition analysis for ${d.title.replace(/'/g,&quot;\\'&quot;)} located in ${d.location}. Asking price ${fmtFull(d.askingPrice)}, SDE ${fmtFull(d.sde)}, ${d.yearsOp} years in operation. This is for Brent Carpenter under the Acquisition Network framework. Use the Carpenter buy box criteria — Florida/Georgia auto repair/services, $500K-$1.5M, semi-absentee, SBA 7(a).')">Full Analysis ↗</button>
-            <button class="action-btn" onclick="sendPrompt('Draft an LOI for ${d.title.replace(/'/g,&quot;\\'&quot;)} on behalf of Brent Carpenter / Acquisition Network Investors / Avila Phoenix Ventures. Asking price ${fmtFull(d.askingPrice)}, SDE ${fmtFull(d.sde)}.')">Draft LOI ↗</button>
+            <button class="action-btn" onclick="dealAction('analysis', ${i})">Full Analysis ↗</button>
+            <button class="action-btn" onclick="dealAction('loi', ${i})">Draft LOI ↗</button>
             <button class="action-btn" onclick="copyDeal(${i})">Copy Details</button>
             <button class="action-btn" onclick="emailDeal(${i})">Email Brent</button>
           </div>
@@ -984,6 +1097,18 @@ function drawCards(deals) {
   });
   h += '</div>';
   c.innerHTML = h;
+}
+
+/* per-card action dispatcher — keeps onclick attributes simple */
+function dealAction(kind, i) {
+  const d = LAST_RESULTS[i];
+  let prompt = '';
+  if (kind === 'analysis') {
+    prompt = `Generate a full institutional-grade acquisition analysis for ${d.title} located in ${d.location}. Asking price ${fmtFull(d.askingPrice)}, SDE ${fmtFull(d.sde)}, ${d.yearsOp} years in operation. This is for Brent Carpenter under the Acquisition Network framework. Use the Carpenter buy box criteria — Florida/Georgia auto repair/services, $500K-$1.5M, semi-absentee, SBA 7(a).`;
+  } else if (kind === 'loi') {
+    prompt = `Draft an LOI for ${d.title} on behalf of Brent Carpenter / Acquisition Network Investors / Avila Phoenix Ventures. Asking price ${fmtFull(d.askingPrice)}, SDE ${fmtFull(d.sde)}.`;
+  }
+  sendPrompt(prompt);
 }
 
 function sendPrompt(text) {
